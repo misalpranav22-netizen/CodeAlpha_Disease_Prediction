@@ -44,37 +44,63 @@ The project uses the Breast Cancer Wisconsin (Diagnostic) dataset available thro
 12. Save the model and scaler
 13. Perform sample predictions
 
-## Models
+## Model Performance Comparison
 
-### Logistic Regression
+| Metric | Logistic Regression | Random Forest |
+|---|---:|---:|
+| Accuracy | 98.25% | 95.61% |
+| Precision | 98.61% | 95.89% |
+| Recall | 98.61% | 97.22% |
+| F1-Score | 98.61% | 96.55% |
+| ROC-AUC | 0.9954 | 0.9932 |
 
-- Accuracy: 98.25%
-- Precision: 98.61%
-- Recall: 98.61%
-- F1-Score: 98.61%
-- ROC-AUC: 99.54%
+## Final Model Selection
 
-### Random Forest
+Logistic Regression was selected as the final model because it achieved:
 
-- Accuracy: 95.61%
-- Precision: 95.89%
-- Recall: 97.22%
-- F1-Score: 96.55%
-- ROC-AUC: 99.32%
+- Highest test accuracy: 98.25%
+- Highest F1-Score: 98.61%
+- Highest ROC-AUC: 0.9954
+- Better overall classification performance than Random Forest.
 
-## Final Model
+The trained model and fitted StandardScaler were saved using Joblib for future inference.
 
-Logistic Regression was selected as the final model for this project based on the evaluation results on the test dataset.
 
-## Saved Model Files
+## Project Structure
 
-- `disease_prediction_model.pkl` - trained Logistic Regression model
-- `disease_scaler.pkl` - fitted StandardScaler
-- `requirements.txt` - required Python packages
+```text
+CodeAlpha_Disease_Prediction/
+├── CodeAlpha_Disease_Prediction.ipynb
+├── disease_prediction_model.pkl
+├── disease_scaler.pkl
+├── requirements.txt
+└── README.md
+```
 
-## Project Notebook
+## Installation and Usage
 
-`CodeAlpha_Disease_Prediction.ipynb`
+### 1. Download the repository
+
+Download or clone this repository and open its directory.
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Run the project
+
+- Open `CodeAlpha_Disease_Prediction.ipynb` in Jupyter Notebook or Google Colab.
+- Execute the notebook cells to preprocess data, train models and evaluate performance.
+
+### 4. Saved Model
+
+- `disease_prediction_model.pkl`: Trained Logistic Regression model.
+- `disease_scaler.pkl`: Fitted StandardScaler.
+
+Use the saved scaler to transform input features before generating predictions with the trained model.
+
 
 ## Sample Prediction
 
